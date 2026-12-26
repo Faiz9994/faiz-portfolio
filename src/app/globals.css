@@ -1,13 +1,32 @@
 @import "tailwindcss";
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, .dark-theme, .dark-theme *));
+
+:root {
+  --background: #f5f5f0;
+  --surface: #f5f5f0;
+  --foreground: #0a0a0a;
+  --accent: #e10600;
+  --muted: #525252;
+  --border: #dcdcd3;
+}
+
+.dark {
+  --background: #0a0a0b;
+  --surface: #121214;
+  --foreground: #f5f5f0;
+  --accent: #e10600;
+  --muted: #a1a1aa;
+  --border: #27272a;
+}
 
 @theme inline {
-  /* Strict Red + Cream + Black Color Palette */
-  --color-background: #f5f5f0;
-  --color-surface: #f5f5f0;
-  --color-foreground: #0a0a0a;
-  --color-accent: #e10600;
-  --color-muted: #525252;
-  --color-border: #dcdcd3;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
 
   /* Font Mapping (connects to layout.tsx variables) */
   --font-display: var(--font-anton), sans-serif;
@@ -20,6 +39,7 @@
     scroll-behavior: smooth;
     background-color: var(--color-background);
     color: var(--color-foreground);
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   body {
@@ -37,12 +57,17 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  .dark body {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  }
+
   ::selection {
     background-color: var(--color-accent);
     color: #f5f5f0;
   }
 
-  /* Custom subtle scrollbar matching the editorial palette */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -58,12 +83,58 @@
     border-radius: 9999px;
   }
 
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(245, 245, 240, 0.22);
+  }
+
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-accent);
   }
 }
 
-/* Optional subtle paper grain / blend helpers for hero artwork */
 .hero-artwork-blend {
   mix-blend-mode: multiply;
+}
+
+@keyframes demonFireFlicker {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) skewX(-1deg);
+    filter: blur(6px) brightness(0.7);
+  }
+  18% {
+    opacity: 0.95;
+    transform: scale(1.03) skewX(0.5deg);
+    filter: blur(0.5px) brightness(1.25);
+  }
+  42% {
+    opacity: 0.72;
+    transform: scale(0.99) skewX(-0.8deg);
+    filter: blur(1.5px) brightness(0.9);
+  }
+  68% {
+    opacity: 1;
+    transform: scale(1.06) skewX(0.8deg);
+    filter: blur(0px) brightness(1.35);
+  }
+  86% {
+    opacity: 0.45;
+    transform: scale(1.02) skewX(-0.4deg);
+    filter: blur(3px) brightness(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12) skewX(0deg);
+    filter: blur(10px) brightness(0.4);
+  }
+}
+
+.animate-demon-fire {
+  animation: demonFireFlicker 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-demon-fire {
+    animation: none;
+  }
 }

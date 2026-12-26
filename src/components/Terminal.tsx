@@ -23,6 +23,7 @@ export default function Terminal() {
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState("");
+  const [isSending, setIsSending] = useState(false);
 
   const handleCopy = async () => {
     try {
@@ -34,28 +35,49 @@ export default function Terminal() {
     }
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const subject = `Portfolio Inquiry from ${name.trim()}`;
+    if (isSending) return;
 
-    const body = `
-Hi Mohammad Faiz,
+    setIsSending(true);
+    setStatus("");
 
-${message.trim()}
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+        }),
+      });
 
--------------------------
-From: ${name.trim()}
-Email: ${email.trim()}
-    `.trim();
+      const data = await response.json();
 
-    const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to send message.");
+      }
 
-    window.location.href = mailto;
+      setStatus(
+        "Message sent successfully! I'll get back to you soon."
+      );
 
-    setStatus("Your email application should open with your message.");
+      setName("");
+      setEmail("");
+      setMessage("");
+    } catch (error) {
+      setStatus(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -70,7 +92,6 @@ Email: ${email.trim()}
       />
 
       <div className="relative z-10">
-
         {/* Section Header */}
         <div className="mb-12 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
           <p className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent">
@@ -112,10 +133,8 @@ Email: ${email.trim()}
 
         {/* Contact Layout */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
-
           {/* LEFT: Contact Information */}
           <div className="flex flex-col justify-between lg:col-span-5">
-
             {/* Email */}
             <div>
               <p className="mb-5 font-mono text-xs uppercase tracking-widest text-muted">
@@ -169,7 +188,6 @@ Email: ${email.trim()}
               </p>
 
               <div className="space-y-0">
-
                 <a
                   href="https://github.com/Faiz9994"
                   target="_blank"
@@ -251,7 +269,6 @@ Email: ${email.trim()}
 
           {/* RIGHT: Contact Form */}
           <div className="relative overflow-hidden bg-foreground p-6 text-surface sm:p-9 lg:col-span-7 lg:p-10">
-
             {/* Decorative Circles */}
             <div
               aria-hidden="true"
@@ -264,7 +281,6 @@ Email: ${email.trim()}
             />
 
             <div className="relative z-10">
-
               {/* Form Heading */}
               <div className="mb-9 flex items-start justify-between gap-4">
                 <div>
@@ -289,7 +305,6 @@ Email: ${email.trim()}
 
               {/* Form */}
               <form onSubmit={handleSubmit} className="space-y-6">
-
                 {/* Name */}
                 <div>
                   <label
@@ -363,9 +378,10 @@ Email: ${email.trim()}
                 <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
                   <button
                     type="submit"
-                    className="group inline-flex items-center justify-center gap-3 self-start bg-accent px-7 py-3.5 text-sm font-semibold text-surface transition-all duration-300 hover:bg-surface hover:text-foreground"
+                    disabled={isSending}
+                    className="group inline-flex items-center justify-center gap-3 self-start bg-accent px-7 py-3.5 text-sm font-semibold text-surface transition-all duration-300 hover:bg-surface hover:text-foreground disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    SEND MESSAGE
+                    {isSending ? "SENDING..." : "SEND MESSAGE"}
 
                     <Send
                       size={15}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
   { label: "Home", href: "/#home" },
@@ -67,7 +68,7 @@ export default function Navbar() {
               </Link>
             ))}
           </nav>
-
+            <ThemeToggle/>
           <Link
             href="/#contact"
             className="rounded-full border border-foreground bg-surface px-4 py-1.5 text-xs font-medium text-foreground transition-all duration-200 hover:border-accent hover:bg-accent hover:text-surface sm:text-sm"

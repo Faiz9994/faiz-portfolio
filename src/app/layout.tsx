@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { Anton, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import DarkEyesTransition from "@/components/DarkEyesTransition";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ScrollProgressBar } from "@/components/MotionPrimitives";
+import PlumIntro from "@/components/PlumIntro";
 
 const anton = Anton({
   weight: "400",
@@ -35,13 +38,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${anton.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="antialiased">
-        <Navbar />
-        <ScrollProgressBar />
-        {children}
-        <Footer />
+        <ThemeProvider>
+          <PlumIntro />
+          <DarkEyesTransition />
+          <Navbar />
+          <ScrollProgressBar />
+          {children}
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
