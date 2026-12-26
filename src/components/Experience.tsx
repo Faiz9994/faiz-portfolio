@@ -1,14 +1,16 @@
+import { EditorialReveal } from "@/components/MotionPrimitives";
+
 const techTags = ["React", "Node.js", "Express", "MongoDB", "REST APIs"];
 
 export default function Experience() {
   return (
     <section
       id="experience"
-      className="mx-auto w-full max-w-[1440px] border-t border-border"
+      className="mx-auto w-full max-w-[1440px] scroll-mt-16 border-t border-border"
     >
       <div className="grid grid-cols-1 lg:grid-cols-2">
         {/* Left Column: Professional Experience */}
-        <div className="border-b border-border px-6 py-20 lg:border-b-0 lg:border-r lg:px-10">
+        <EditorialReveal className="border-b border-border px-6 py-20 lg:border-b-0 lg:border-r lg:px-10">
           <p className="font-mono text-xs uppercase tracking-widest text-muted">
             01 // Professional Experience
           </p>
@@ -19,8 +21,8 @@ export default function Experience() {
           {/* Connected Vertical Timeline */}
           <ol className="relative mt-10 space-y-12 border-l border-border pl-8">
             {/* JP IT Staffing */}
-            <li className="relative">
-              <span className="absolute -left-[40px] top-1 h-4 w-4 rounded-full bg-accent" />
+            <li className="group relative">
+              <span className="absolute -left-[40px] top-1 h-4 w-4 rounded-full bg-accent transition-transform duration-300 group-hover:scale-125" />
               <h3 className="text-xl font-semibold text-foreground">
                 JP IT Staffing
               </h3>
@@ -63,7 +65,7 @@ export default function Experience() {
                 {techTags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-foreground/30 bg-surface px-3 py-1 font-mono text-[11px] text-foreground"
+                    className="rounded-full border border-foreground/30 bg-surface px-3 py-1 font-mono text-[11px] text-foreground transition-colors duration-300 hover:border-accent hover:text-accent"
                   >
                     {tag}
                   </span>
@@ -71,7 +73,7 @@ export default function Experience() {
               </div>
             </li>
 
-            {/* Quantum University */}
+            {/* Quantum University
             <li className="relative">
               <span className="absolute -left-[40px] top-1 h-4 w-4 rounded-full bg-accent" />
               <h3 className="text-xl font-semibold text-foreground">
@@ -85,14 +87,14 @@ export default function Experience() {
               <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
                 B.Tech in Computer Science &amp; Engineering. Core focus on Data
                 Structures, Algorithms, OOP/C++, Database Management, and
-                Artificial Intelligence. CGPA: 8.2/10.
+                Artificial Intelligence. CGPA: 7.9/10.
               </p>
-            </li>
+            </li> */}
           </ol>
-        </div>
+        </EditorialReveal>
 
         {/* Right Column: Research & Milestones */}
-        <div className="px-6 py-20 lg:px-10">
+        <EditorialReveal delay={0.08} className="px-6 py-20 lg:px-10">
           <p className="font-mono text-xs uppercase tracking-widest text-muted">
             02 // Academic Research &amp; Achievements
           </p>
@@ -101,7 +103,7 @@ export default function Experience() {
           </h2>
 
           {/* Featured Research Card */}
-          <div className="mt-10 border border-foreground/40 bg-surface p-6">
+          <div className="group mt-10 border border-foreground/40 bg-surface p-6 transition-colors duration-300 hover:border-accent">
             <h3 className="text-lg font-semibold text-foreground">
               Snake Species Classification Using Explainable Deep Learning
             </h3>
@@ -125,7 +127,7 @@ export default function Experience() {
           </p>
 
           <div className="mt-4 space-y-3">
-            <div className="border border-foreground/40 bg-surface p-4">
+            <div className="border border-foreground/40 bg-surface p-4 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-accent">
               <p className="text-sm font-semibold text-foreground">
                 GitHub Achievements
               </p>
@@ -134,7 +136,7 @@ export default function Experience() {
               </p>
             </div>
 
-            <div className="border border-foreground/40 bg-surface p-4">
+            <div className="border border-foreground/40 bg-surface p-4 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-accent">
               <p className="text-sm font-semibold text-foreground">
                 Open-Source &amp; Coding
               </p>
@@ -144,7 +146,7 @@ export default function Experience() {
               </p>
             </div>
 
-            <div className="border border-foreground/40 bg-surface p-4">
+            <div className="border border-foreground/40 bg-surface p-4 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-accent">
               <p className="text-sm font-semibold text-foreground">
                 Technical Certifications
               </p>
@@ -153,7 +155,7 @@ export default function Experience() {
               </p>
             </div>
           </div>
-        </div>
+        </EditorialReveal>
       </div>
 
       {/* Bottom Summary Strip */}

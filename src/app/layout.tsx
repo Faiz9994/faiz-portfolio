@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ScrollProgressBar } from "@/components/MotionPrimitives";
 import PlumIntro from "@/components/PlumIntro";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const anton = Anton({
   weight: "400",
@@ -45,6 +46,7 @@ export default function RootLayout({
         <ThemeProvider>
           <PlumIntro />
           <DarkEyesTransition />
+          <SmoothScroll />
           <Navbar />
           <ScrollProgressBar />
           {children}
