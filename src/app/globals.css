@@ -2,6 +2,10 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *, .dark-theme, .dark-theme *));
 
+* {
+  cursor: url("/custom-cursor-24.png") 9 0, auto;
+}
+
 :root {
   --background: #f5f5f0;
   --surface: #f5f5f0;
@@ -136,5 +140,11 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-demon-fire {
     animation: none;
+  }
+}
+
+@media (hover: none) {
+  * {
+    cursor: auto;
   }
 }
